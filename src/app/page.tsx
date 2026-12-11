@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import ApplyForm from "@/components/ApplyForm";
 import JsonLd from "@/components/JsonLd";
+import TeamCarousel from "@/components/TeamCarousel";
 import { POSTS, formatDate } from "@/lib/posts";
 import { SITE } from "@/lib/site";
 
@@ -116,16 +117,22 @@ export default function HomePage() {
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:py-20">
           <div>
             <p className="inline-block rounded-full border border-gold/50 bg-gold/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-gold-light">
-              🔥 Thiên Khôi tuyển dụng • Mảng cho thuê
+              🔥 Thiên Khôi tuyển dụng • Mảng bán và thuê
             </p>
             <h1 className="mt-5 font-serif text-4xl font-extrabold leading-[1.15] sm:text-5xl">
               Tuyển Sale Bất động sản Nhà phố –{" "}
               <span className="gold-text">Gia nhập Hoàng Phúc, bứt phá thu nhập</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg text-white/75">
-              Đầu khách – đầu chủ mảng cho thuê. Hoa hồng <strong className="text-gold-light">55%</strong>, thu nhập từ{" "}
-              <strong className="text-gold-light">35,5 triệu/giao dịch</strong>, chia tiền trong 24h. Không cần kinh nghiệm –
+              Đầu khách – đầu chủ mảng thuê. Hoa hồng <strong className="text-gold-light">55%</strong>, thu nhập từ{" "}
+              <strong className="text-gold-light">35,5 triệu/giao dịch</strong>, chia tiền trong 24h.
+            </p>
+            <p className="mt-5 max-w-xl text-lg text-white/75">
+              Đầu khách – đầu chủ mảng bán. Hoa hồng ít nhất <strong className="text-gold-light">35,5 triệu/giao dịch</strong>, chia tiền trong 24h. Không cần kinh nghiệm –
               đào tạo miễn phí – không thu phí tham gia.
+            </p>
+            <p className="mt-5 max-w-xl text-lg text-white/75">
+              Không cần kinh nghiệm – đào tạo miễn phí – không thu phí tham gia.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#ung-tuyen" className="btn-gold">🚀 Ứng tuyển ngay</a>
@@ -139,6 +146,19 @@ export default function HomePage() {
           </div>
 
           <div className="relative mx-auto w-full max-w-md">
+            {/* Layer sau: banner doi-ngu.jpg mờ + gradient overlay */}
+            <div className="absolute inset-0 -z-10 scale-110 overflow-hidden rounded-[2rem]">
+              <Image
+                src="/images/doi-ngu.jpg"
+                alt=""
+                fill
+                sizes="(max-width: 768px) 100vw, 512px"
+                className="object-cover opacity-40"
+                aria-hidden
+              />
+              <div className="absolute inset-0 bg-gradient-to-br from-ink/70 via-ink/40 to-brand-red/40" />
+            </div>
+
             <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-gold/40 to-brand-red/30 blur-2xl" />
             <Image
               src="/images/logo.jpg"
@@ -227,19 +247,9 @@ export default function HomePage() {
               Môi trường tích cực – đoàn kết, được dẫn dắt tận tâm bởi những anh chị giàu kinh nghiệm.
             </p>
           </div>
-          <figure className="mt-10 overflow-hidden rounded-3xl shadow-2xl ring-1 ring-gold/30">
-            <Image
-              src="/images/doi-ngu.jpg"
-              alt="Đội ngũ Thiên Khôi Group – Hoàng Phúc Land cùng giơ nắm tay quyết tâm trong sự kiện tri ân cuối năm"
-              width={1920}
-              height={1440}
-              sizes="(max-width: 1152px) 100vw, 1152px"
-              className="h-auto w-full"
-            />
-            <figcaption className="bg-ink px-5 py-3 text-center text-sm text-white/70">
-              Đội ngũ Thiên Khôi Group – Hoàng Phúc Land
-            </figcaption>
-          </figure>
+          <div className="mt-10">
+            <TeamCarousel />
+          </div>
         </div>
       </section>
 
